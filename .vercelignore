@@ -1,0 +1,8 @@
+.env
+.mcp.json
+secrets/
+stitch_markdown_frontend_ui_design/
+tests/
+.git
+*.tmp
+

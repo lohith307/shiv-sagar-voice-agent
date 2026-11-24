@@ -1,0 +1,10 @@
+node_modules/
+.env
+.mcp.json
+secrets/
+backend/data/reservations.json
+*.log
+.DS_Store
+Thumbs.db
+.vercel/
+

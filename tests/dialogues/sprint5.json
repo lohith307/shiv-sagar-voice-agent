@@ -1,0 +1,123 @@
+[
+  {
+    "id": "ec-1-happy-path",
+    "description": "EC-1: Standard happy path slot check and reservation",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-26", "time": "19:00", "occasion": "Standard Dining" },
+        "expect": { "available": true }
+      },
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Standard Dining", "date": "2026-11-26", "slot_start": "19:00", "idempotency_key": "s5-ec1-key" },
+        "expect": { "status": "HELD", "occasion": "Standard Dining" },
+        "saveAs": "ec1Code"
+      },
+      {
+        "fn": "lookupReservation",
+        "args": "$ec1Code",
+        "expect": { "status": "HELD" }
+      }
+    ]
+  },
+  {
+    "id": "ec-2-slot-unavailable-nearest",
+    "description": "EC-2: Slot unavailable → returns nearest alternative slots",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-26", "time": "20:00", "occasion": "Standard Dining" },
+        "expect": { "available": false, "nearestCount": 2 }
+      }
+    ]
+  },
+  {
+    "id": "ec-5-past-date-rejection",
+    "description": "EC-5: Past date/time rejected",
+    "steps": [
+      {
+        "fn": "isInPast",
+        "args": { "date": "2020-01-01", "time": "19:00" },
+        "expect": true
+      }
+    ]
+  },
+  {
+    "id": "ec-6-relative-dates",
+    "description": "EC-6: Relative date resolution in IST",
+    "steps": [
+      {
+        "fn": "resolveRelativeDate",
+        "args": { "phrase": "tomorrow", "nowISO": "2026-11-20" },
+        "expect": "2026-11-21"
+      },
+      {
+        "fn": "resolveRelativeDate",
+        "args": { "phrase": "this Saturday", "nowISO": "2026-11-20" },
+        "expect": "2026-11-21"
+      }
+    ]
+  },
+  {
+    "id": "ec-9-pii-redaction",
+    "description": "EC-9: PII phone and email strings redacted",
+    "steps": [
+      {
+        "fn": "redactPii",
+        "args": "Customer mobile is 9876543210 and email test@shivsagar.in",
+        "expect": "Customer mobile is [REDACTED] and email [REDACTED]"
+      }
+    ]
+  },
+  {
+    "id": "ec-14-booking-window",
+    "description": "EC-14: Booking window (within 30 days)",
+    "steps": [
+      {
+        "fn": "isWithinBookingWindow",
+        "args": { "date": "2026-11-25" },
+        "expect": true
+      },
+      {
+        "fn": "isWithinBookingWindow",
+        "args": { "date": "2030-01-01" },
+        "expect": false
+      }
+    ]
+  },
+  {
+    "id": "ec-21-idempotency",
+    "description": "EC-21: Duplicate submission returns identical reservation code",
+    "steps": [
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Outdoor/Patio", "date": "2026-11-27", "slot_start": "13:00", "idempotency_key": "s5-idem-01" },
+        "expect": { "status": "HELD" },
+        "saveAs": "firstCode"
+      },
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Outdoor/Patio", "date": "2026-11-27", "slot_start": "13:00", "idempotency_key": "s5-idem-01" },
+        "expect": { "status": "HELD" },
+        "saveAs": "secondCode"
+      },
+      {
+        "fn": "assertCodesEqual",
+        "args": { "a": "$firstCode", "b": "$secondCode" },
+        "expect": true
+      }
+    ]
+  },
+  {
+    "id": "ec-pii-guard-refusal",
+    "description": "EC-9: Direct PII in createReservation raises validation exception",
+    "steps": [
+      {
+        "fn": "createReservationExpectError",
+        "args": { "occasion": "Standard Dining", "date": "2026-11-27", "slot_start": "19:00", "customer_email": "test@shivsagar.in" },
+        "expect": { "threw": true }
+      }
+    ]
+  }
+]

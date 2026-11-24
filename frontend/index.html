@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiv Sagar - Authentic Indian Cuisine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'saffron': '#E65100',
+            'charcoal': '#1F1F1F',
+            'off-white': '#FAFAFA',
+            'warm-gold': '#FFB300',
+            'success-green': '#2E7D32',
+            'light-primary': '#E65100',
+            'light-on-primary': '#1B1B1B',
+            'light-surface': '#FAFAFA',
+            'light-on-surface': '#1F1F1F',
+            'light-surface-container': '#FFFFFF',
+            'light-on-surface-container': '#1F1F1F',
+            'light-outline': '#E0E0E0',
+            'dark-primary': '#FF8F00',
+            'dark-on-primary': '#1F1F1F',
+            'dark-surface': '#1F1F1F',
+            'dark-on-surface': '#FAFAFA',
+            'dark-surface-container': '#2D2D2D',
+            'dark-on-surface-container': '#FAFAFA',
+            'dark-outline': '#424242',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Merriweather"', 'serif'],
+            'headline': ['"Merriweather"', 'serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+            'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes fabPulse {
+      0%, 100% { box-shadow: 0 8px 24px -2px rgba(230, 81, 0, 0.42), 0 2px 8px rgba(0,0,0,0.12); }
+      50% { box-shadow: 0 12px 32px -2px rgba(230, 81, 0, 0.62), 0 4px 12px rgba(0,0,0,0.18); }
+    }
+    .fab-pulse { animation: fabPulse 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-off-white text-charcoal font-body antialiased min-h-screen selection:bg-saffron selection:text-white pb-24">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-light-outline px-page-margin py-3.5 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2">
+      <span class="w-8 h-8 rounded-full bg-saffron flex items-center justify-center text-white font-headline font-bold text-body-lg shadow-sm">
+        S
+      </span>
+      <div>
+        <h1 class="font-headline font-bold text-headline-sm text-charcoal leading-none tracking-tight">Shiv Sagar</h1>
+        <p class="font-body text-body-sm text-charcoal/80 leading-none mt-1">Pure Vegetarian &amp; Royal Delights</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="w-9 h-9 rounded-full flex items-center justify-center text-charcoal hover:bg-off-white border border-light-outline" aria-label="Search menu">
+        <span class="material-symbols-outlined text-body-lg">search</span>
+      </button>
+      <button class="w-9 h-9 rounded-full flex items-center justify-center text-charcoal hover:bg-off-white border border-light-outline" aria-label="View menu">
+        <span class="material-symbols-outlined text-body-lg">restaurant_menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="min-h-screen flex flex-col gap-6 pt-5 pb-6">
+
+    <!-- Hero Section -->
+    <section class="relative px-page-margin">
+      <div class="relative rounded-2xl overflow-hidden shadow-md border border-light-outline/70 bg-charcoal">
+        <div class="w-full h-64 bg-gradient-to-br from-saffron/80 via-charcoal to-charcoal flex items-center justify-center">
+          <span class="material-symbols-outlined text-white/20" style="font-size:120px;">restaurant</span>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent"></div>
+        <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-saffron text-white text-body-sm font-label font-semibold mb-2.5 shadow-sm">
+            <span class="material-symbols-outlined text-body-sm">local_fire_department</span>
+            Chef's Royal Season
+          </span>
+          <h2 class="font-headline font-bold text-headline-lg-mobile text-white leading-tight mb-1.5 text-balance">
+            A Feast of Heritage &amp; Spice
+          </h2>
+          <p class="font-body text-body-sm text-white/95 leading-snug max-w-xs text-pretty">
+            Authentic culinary traditions slow-cooked with freshly ground spices and handcrafted pure ghee.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Highlights -->
+    <section class="px-page-margin">
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-white border border-light-outline rounded-xl p-3 text-center shadow-sm">
+          <span class="material-symbols-outlined text-saffron text-headline-lg mb-1">workspace_premium</span>
+          <p class="font-label text-body-sm font-bold text-charcoal">4.8 Rating</p>
+          <p class="font-body text-body-sm text-charcoal/80">2,400+ reviews</p>
+        </div>
+        <div class="bg-white border border-light-outline rounded-xl p-3 text-center shadow-sm">
+          <span class="material-symbols-outlined text-saffron text-headline-lg mb-1">schedule</span>
+          <p class="font-label text-body-sm font-bold text-charcoal">11 AM – 11 PM</p>
+          <p class="font-body text-body-sm text-charcoal/80">Open Daily</p>
+        </div>
+        <div class="bg-white border border-light-outline rounded-xl p-3 text-center shadow-sm">
+          <span class="material-symbols-outlined text-saffron text-headline-lg mb-1">location_on</span>
+          <p class="font-label text-body-sm font-bold text-charcoal">Bandra West</p>
+          <p class="font-body text-body-sm text-charcoal/80">Linking Road</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Specialties -->
+    <section class="px-page-margin">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-headline font-bold text-headline-sm text-charcoal">Signature Curations</h3>
+        <a href="#menu" class="font-label text-body-sm text-saffron font-semibold flex items-center gap-0.5">
+          Full Menu <span class="material-symbols-outlined text-body-sm">chevron_right</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <!-- Item 1 -->
+        <div class="bg-white border border-light-outline rounded-xl p-3.5 flex gap-3.5 items-center shadow-sm">
+          <div class="w-20 h-20 rounded-lg bg-saffron/10 flex items-center justify-center flex-shrink-0 border border-saffron/20">
+            <span class="material-symbols-outlined text-saffron" style="font-size:40px;">dinner_dining</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="w-3.5 h-3.5 border border-success-green flex items-center justify-center p-0.5">
+                <span class="w-2 h-2 rounded-full bg-success-green"></span>
+              </span>
+              <h4 class="font-headline font-bold text-body-md text-charcoal truncate">Royal Maharaja Thali</h4>
+            </div>
+            <p class="font-body text-body-sm text-charcoal/80 text-pretty mb-1.5">3 Curries, Dal Makhani, Pulao &amp; Fresh Naan</p>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-body-md font-bold text-charcoal">₹540</span>
+              <span class="text-body-sm text-charcoal/80 font-body">Chef's pick</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="bg-white border border-light-outline rounded-xl p-3.5 flex gap-3.5 items-center shadow-sm">
+          <div class="w-20 h-20 rounded-lg bg-warm-gold/25 flex items-center justify-center flex-shrink-0 text-saffron border border-warm-gold/50">
+            <span class="material-symbols-outlined" style="font-size:40px;">soup_kitchen</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="w-3.5 h-3.5 border border-success-green flex items-center justify-center p-0.5">
+                <span class="w-2 h-2 rounded-full bg-success-green"></span>
+              </span>
+              <h4 class="font-headline font-bold text-body-md text-charcoal truncate">Paneer Tikka Dum Biryani</h4>
+            </div>
+            <p class="font-body text-body-sm text-charcoal/80 text-pretty mb-1.5">Slow-cooked fragrant basmati rice with tandoori spices</p>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-body-md font-bold text-charcoal">₹420</span>
+              <span class="text-body-sm text-charcoal/80 font-body">Bestseller</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atmosphere / Experience Teaser -->
+    <section class="px-page-margin">
+      <div class="rounded-xl overflow-hidden border border-light-outline bg-white shadow-sm">
+        <div class="w-full h-36 bg-gradient-to-r from-charcoal to-saffron/60 flex items-center justify-center">
+          <span class="material-symbols-outlined text-white/30" style="font-size:80px;">table_restaurant</span>
+        </div>
+        <div class="p-4">
+          <h4 class="font-headline font-bold text-body-lg text-charcoal mb-1">Warm Hospitality Awaits</h4>
+          <p class="font-body text-body-sm text-charcoal/80 leading-relaxed text-pretty">
+            Whether a family celebration, an intimate evening, or a corporate dinner, let our concierge reserve your premier dining spot.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Action Button — Reserve a Table -->
+  <aside class="fixed bottom-5 right-5 z-50">
+    <a
+      href="voice-agent.html"
+      class="fab-pulse group inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-saffron text-white font-label font-semibold text-body-md transition-transform active:scale-95 hover:bg-[#D84315] focus:outline-none focus:ring-4 focus:ring-saffron/30"
+      aria-label="Reserve a table using voice agent"
+      id="reserveFab"
+    >
+      <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
+        <span class="material-symbols-outlined text-body-lg text-white">mic</span>
+      </span>
+      <span class="tracking-wide">Reserve a table</span>
+    </a>
+  </aside>
+
+</body>
+</html>
+

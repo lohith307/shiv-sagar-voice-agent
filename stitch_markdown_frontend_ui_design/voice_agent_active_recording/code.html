@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiv Sagar - Voice Agent Active</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'saffron': '#E65100',
+        'charcoal': '#1F1F1F',
+        'off-white': '#FAFAFA',
+        'warm-gold': '#FFB300',
+        'success-green': '#2E7D32',
+        'white': '#FFFFFF',
+        'light-primary': '#E65100',
+        'light-on-primary': '#1B1B1B',
+        'light-surface': '#FAFAFA',
+        'light-on-surface': '#1F1F1F',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#1F1F1F',
+        'light-outline': '#E0E0E0',
+        'dark-primary': '#FF8F00',
+        'dark-on-primary': '#1F1F1F',
+        'dark-surface': '#1F1F1F',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-container': '#2D2D2D',
+        'dark-on-surface-container': '#FAFAFA',
+        'dark-outline': '#424242',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Merriweather"', 'sans-serif'],
+        'headline': ['"Merriweather"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes soundwave {
+      0%, 100% { height: 8px; }
+      50% { height: 32px; }
+    }
+    .wave-bar-1 { animation: soundwave 0.9s ease-in-out infinite 0.1s; }
+    .wave-bar-2 { animation: soundwave 1.1s ease-in-out infinite 0.25s; }
+    .wave-bar-3 { animation: soundwave 0.8s ease-in-out infinite 0.4s; }
+    .wave-bar-4 { animation: soundwave 1.2s ease-in-out infinite 0.15s; }
+    .wave-bar-5 { animation: soundwave 0.95s ease-in-out infinite 0.3s; }
+  </style>
+</head>
+<body class="bg-off-white text-charcoal font-body antialiased min-h-[884px] flex flex-col justify-between selection:bg-saffron selection:text-white" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header with Stop / Skip-Audio Button -->
+  <header class="sticky top-0 z-40 bg-white border-b border-light-outline px-page-margin py-3.5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-2.5">
+      <a href="../homepage/HomepageLauncher.html" class="w-8 h-8 rounded-full border border-light-outline flex items-center justify-center text-charcoal hover:bg-off-white" aria-label="Close voice chat">
+        <span class="material-symbols-outlined text-body-md">close</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-saffron opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-saffron"></span>
+        </span>
+        <div>
+          <h1 class="font-headline font-bold text-body-md text-charcoal leading-none">Shiv Sagar Voice Agent</h1>
+          <p class="font-body text-body-sm text-charcoal/80 leading-none mt-1">Listening live...</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Top stop/skip-audio button specified in prompt -->
+    <div class="flex items-center gap-1.5">
+      <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-light-outline bg-off-white hover:bg-white text-charcoal font-label text-body-sm font-semibold transition-colors" title="Skip or Stop Agent Voice">
+        <span class="material-symbols-outlined text-body-md text-saffron">stop_circle</span>
+        <span>Stop Audio</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Live Transcript Container -->
+  <main class="flex-1 overflow-y-auto px-page-margin py-4 flex flex-col gap-4">
+    <div class="text-center my-1">
+      <span class="inline-block px-3 py-1 rounded-full bg-charcoal/10 text-body-sm font-label text-charcoal font-semibold uppercase tracking-wider">
+        Today • Live Session
+      </span>
+    </div>
+
+    <!-- Agent Speech Bubble (White #FFFFFF for agent chat bubbles) -->
+    <div class="flex gap-2.5 max-w-[88%] items-start">
+      <div class="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center flex-shrink-0 font-headline font-bold text-body-sm shadow-xs mt-0.5">
+        SS
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-body-sm text-charcoal font-semibold pl-1">Shiv Sagar Concierge</p>
+        <div class="bg-white border border-light-outline rounded-2xl rounded-tl-sm p-3.5 shadow-xs">
+          <p class="font-body text-body-md text-charcoal leading-relaxed">
+            Namaste! Welcome to Shiv Sagar. I can reserve your dining table instantly. How many guests will be dining with us tonight?
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Live Transcript Bubble (Charcoal #1F1F1F for text) -->
+    <div class="flex flex-col items-end ml-auto max-w-[85%] gap-1">
+      <p class="font-label text-body-sm text-charcoal font-semibold pr-1">You (Speaking)</p>
+      <div class="bg-warm-gold/25 border border-warm-gold/50 rounded-2xl rounded-tr-sm p-3.5 shadow-xs">
+        <p class="font-body text-body-md text-charcoal font-medium leading-relaxed">
+          &#34;We need a table for four around 8:00 PM this Friday evening.&#34;
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1 text-body-sm text-saffron font-label font-bold pr-1">
+        <span class="material-symbols-outlined text-body-sm animate-spin">sync</span> Transcribed in real-time
+      </span>
+    </div>
+
+    <!-- Agent Follow-up Bubble -->
+    <div class="flex gap-2.5 max-w-[88%] items-start">
+      <div class="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center flex-shrink-0 font-headline font-bold text-body-sm shadow-xs mt-0.5">
+        SS
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-body-sm text-charcoal font-semibold pl-1">Shiv Sagar Concierge</p>
+        <div class="bg-white border border-light-outline rounded-2xl rounded-tl-sm p-3.5 shadow-xs">
+          <p class="font-body text-body-md text-charcoal leading-relaxed">
+            Perfect, a party of 4 this Friday at 8:00 PM IST. Would you prefer our main dining hall or the outdoor patio?
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Voice Controls -->
+  <footer class="bg-white border-t border-light-outline px-page-margin pt-4 pb-6 shadow-lg">
+    <!-- Center Prominent Recording Mic & Animated Audio Level Meter in Saffron #E65100 -->
+    <div class="flex flex-col items-center justify-center mb-3">
+      <!-- Animated Sound Meter -->
+      <div class="flex items-center justify-center gap-1.5 h-10 mb-3 px-4 py-1.5 rounded-full bg-charcoal text-white">
+        <span class="wave-bar-1 w-1 bg-saffron rounded-full"></span>
+        <span class="wave-bar-2 w-1 bg-saffron rounded-full"></span>
+        <span class="wave-bar-3 w-1 bg-saffron rounded-full"></span>
+        <span class="wave-bar-4 w-1 bg-saffron rounded-full"></span>
+        <span class="wave-bar-5 w-1 bg-saffron rounded-full"></span>
+        <span class="wave-bar-2 w-1 bg-saffron rounded-full"></span>
+        <span class="wave-bar-1 w-1 bg-saffron rounded-full"></span>
+        <span class="font-label text-body-sm text-white font-bold ml-2">Listening...</span>
+      </div>
+
+      <!-- Prominent circular mic in recording state -->
+      <div class="relative flex items-center justify-center">
+        <!-- Pulsing ring aura -->
+        <span class="animate-ping absolute inline-flex h-20 w-20 rounded-full bg-saffron opacity-25"></span>
+        <button class="relative w-18 h-18 p-4 rounded-full bg-saffron text-white flex items-center justify-center shadow-xl active:scale-95 transition-transform" style="box-shadow: 0 10px 28px -2px rgba(230, 81, 0, 0.5);" aria-label="Microphone currently recording. Tap to pause.">
+          <span class="material-symbols-outlined text-headline-lg text-white">mic</span>
+        </button>
+      </div>
+      
+      <p class="font-label text-body-sm text-charcoal font-bold mt-2.5">Tap mic to pause recording</p>
+    </div>
+
+    <!-- Required Privacy Notice -->
+    <div class="text-center pt-2 border-t border-light-outline">
+      <p class="font-body text-body-sm text-charcoal/80 leading-normal text-balance">
+        We don&#39;t ask for your name or phone number. Audio isn&#39;t stored.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

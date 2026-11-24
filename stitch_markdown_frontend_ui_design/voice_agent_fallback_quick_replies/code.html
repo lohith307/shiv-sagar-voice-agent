@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiv Sagar - Voice Agent Fallback &amp; Quick Replies</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'saffron': '#E65100',
+        'charcoal': '#1F1F1F',
+        'off-white': '#FAFAFA',
+        'warm-gold': '#FFB300',
+        'success-green': '#2E7D32',
+        'white': '#FFFFFF',
+        'light-primary': '#E65100',
+        'light-on-primary': '#1B1B1B',
+        'light-surface': '#FAFAFA',
+        'light-on-surface': '#1F1F1F',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#1F1F1F',
+        'light-outline': '#E0E0E0',
+        'dark-primary': '#FF8F00',
+        'dark-on-primary': '#1F1F1F',
+        'dark-surface': '#1F1F1F',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-container': '#2D2D2D',
+        'dark-on-surface-container': '#FAFAFA',
+        'dark-outline': '#424242',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Merriweather"', 'sans-serif'],
+        'headline': ['"Merriweather"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-off-white text-charcoal font-body antialiased min-h-[884px] flex flex-col justify-between selection:bg-saffron selection:text-white" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header with Voice Re-enable & Close -->
+  <header class="sticky top-0 z-40 bg-white border-b border-light-outline px-page-margin py-3.5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-2.5">
+      <a href="../homepage/HomepageLauncher.html" class="w-8 h-8 rounded-full border border-light-outline flex items-center justify-center text-charcoal hover:bg-off-white" aria-label="Close voice chat">
+        <span class="material-symbols-outlined text-body-md">close</span>
+      </a>
+      <div>
+        <h1 class="font-headline font-bold text-body-md text-charcoal leading-none">Shiv Sagar Voice Agent</h1>
+        <p class="font-body text-body-sm text-charcoal/80 leading-none mt-1">Text &amp; Quick-Reply Mode</p>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-1.5">
+      <a href="../active-voice/ActiveVoiceChat.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-saffron/10 border border-saffron/30 hover:bg-saffron/20 text-saffron font-label text-body-sm font-semibold transition-colors" title="Switch back to voice mode">
+        <span class="material-symbols-outlined text-body-md text-saffron">mic</span>
+        <span>Voice Mode</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Live Transcript Container -->
+  <main class="flex-1 overflow-y-auto px-page-margin py-4 flex flex-col gap-4">
+    <!-- Notice indicating fallback to text -->
+    <div class="flex items-center justify-center gap-1.5 text-center my-1">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warm-gold/25 text-charcoal text-body-sm font-label font-semibold border border-warm-gold/50">
+        <span class="material-symbols-outlined text-body-md text-saffron">keyboard</span>
+        Quiet mode active • Tap a chip or type below
+      </span>
+    </div>
+
+    <!-- Agent Speech Bubble -->
+    <div class="flex gap-2.5 max-w-[90%] items-start">
+      <div class="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center flex-shrink-0 font-headline font-bold text-body-sm shadow-xs mt-0.5">
+        SS
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-body-sm text-charcoal font-semibold pl-1">Shiv Sagar Concierge</p>
+        <div class="bg-white border border-light-outline rounded-2xl rounded-tl-sm p-3.5 shadow-xs flex flex-col gap-2">
+          <p class="font-body text-body-md text-charcoal leading-relaxed">
+            I&#39;ve noted Friday at 8:00 PM IST for 4 guests! Which seating area or vibe suits your reservation best?
+          </p>
+          <p class="font-body text-body-sm text-charcoal/80">
+            Select one of the dining options below or type your preference:
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Last Query Bubble -->
+    <div class="flex flex-col items-end ml-auto max-w-[85%] gap-1">
+      <p class="font-label text-body-sm text-charcoal font-semibold pr-1">You</p>
+      <div class="bg-charcoal text-white rounded-2xl rounded-tr-sm p-3.5 shadow-xs">
+        <p class="font-body text-body-md text-white font-normal leading-relaxed">
+          4 people, 8:00 PM this Friday
+        </p>
+      </div>
+      <span class="text-body-sm text-charcoal/70 font-body pr-1">Delivered</span>
+    </div>
+  </main>
+
+  <!-- Prompt 3 Footer: Horizontally scrollable quick-reply chips in Warm Gold (#FFB300) + Mobile Text Input -->
+  <footer class="bg-white border-t border-light-outline px-page-margin pt-3 pb-5 shadow-lg">
+    <!-- Quick reply label -->
+    <div class="flex items-center justify-between mb-2">
+      <span class="font-label text-body-sm uppercase tracking-wider text-charcoal font-bold">Suggested Options</span>
+      <span class="font-body text-body-sm text-charcoal/70">Swipe for more →</span>
+    </div>
+
+    <!-- Horizontally Scrollable Quick Reply Chips colored Warm Gold (#FFB300) -->
+    <!-- Required labels: 'Standard Dining', 'Large Group (6+)', 'Outdoor/Patio', 'Special Occasion/Anniversary', 'Bar/Lounge' -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 -mx-page-margin px-page-margin">
+      <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-xs hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0">
+        <span class="material-symbols-outlined text-body-md">restaurant</span>
+        <span>Standard Dining</span>
+      </button>
+
+      <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-xs hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0">
+        <span class="material-symbols-outlined text-body-md">groups</span>
+        <span>Large Group (6+)</span>
+      </button>
+
+      <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-xs hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0">
+        <span class="material-symbols-outlined text-body-md">deck</span>
+        <span>Outdoor/Patio</span>
+      </button>
+
+      <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-xs hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0">
+        <span class="material-symbols-outlined text-body-md">celebration</span>
+        <span>Special Occasion/Anniversary</span>
+      </button>
+
+      <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-xs hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0">
+        <span class="material-symbols-outlined text-body-md">local_bar</span>
+        <span>Bar/Lounge</span>
+      </button>
+    </div>
+
+    <!-- Standard Text Input Field for manual typing optimized for mobile browser -->
+    <form class="flex items-center gap-2 pt-1" onsubmit="event.preventDefault(); window.location.href=&#39;../confirmation-card/ReservationConfirmation.html&#39;;">
+      <div class="relative flex-1">
+        <input type="text" placeholder="Type seating, requests or questions..." class="w-full pl-3.5 pr-10 py-3 rounded-xl border border-light-outline bg-off-white text-charcoal text-body-md placeholder:text-charcoal/50 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron transition-all">
+        <a href="../active-voice/ActiveVoiceChat.html" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-charcoal/70 hover:text-saffron p-1" title="Tap to switch to mic">
+          <span class="material-symbols-outlined text-body-lg">mic</span>
+        </a>
+      </div>
+      <button type="submit" class="w-12 h-12 rounded-xl bg-saffron text-white flex items-center justify-center flex-shrink-0 hover:bg-[#D84315] active:scale-95 transition-transform shadow-xs" aria-label="Send message">
+        <span class="material-symbols-outlined text-headline-sm">send</span>
+      </button>
+    </form>
+
+    <!-- Privacy reassurance -->
+    <div class="text-center pt-2.5">
+      <p class="font-body text-body-sm text-charcoal/80 text-balance">
+        We don&#39;t ask for your name or phone number. Audio isn&#39;t stored.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

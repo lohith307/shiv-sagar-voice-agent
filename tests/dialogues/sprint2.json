@@ -1,0 +1,344 @@
+[
+  {
+    "id": "happy-path-standard",
+    "description": "Happy path: standard dining, slot available",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-25", "time": "19:00", "occasion": "Standard Dining" },
+        "expect": { "available": true, "reason": "available" }
+      },
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Standard Dining", "date": "2026-11-25", "slot_start": "19:00", "idempotency_key": "test-std-01" },
+        "expect": { "status": "HELD", "occasion": "Standard Dining", "date": "2026-11-25", "slot_start": "19:00" },
+        "saveAs": "createdCode"
+      },
+      {
+        "fn": "lookupReservation",
+        "args": "$createdCode",
+        "expect": { "status": "HELD" }
+      }
+    ]
+  },
+
+  {
+    "id": "happy-path-anniversary",
+    "description": "Happy path: special occasion/anniversary, slot available",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-28", "time": "19:00", "occasion": "Special Occasion/Anniversary" },
+        "expect": { "available": true, "reason": "available" }
+      },
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Special Occasion/Anniversary", "date": "2026-11-28", "slot_start": "19:00", "idempotency_key": "test-ann-01" },
+        "expect": { "status": "HELD", "occasion": "Special Occasion/Anniversary" },
+        "saveAs": "createdCode"
+      }
+    ]
+  },
+
+  {
+    "id": "slot-unavailable-nearest",
+    "description": "Requested slot unavailable → returns two nearest alternatives",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-25", "time": "20:00", "occasion": "Standard Dining" },
+        "expect": {
+          "available": false,
+          "reason": "full",
+          "nearestCount": 2
+        }
+      }
+    ]
+  },
+
+  {
+    "id": "slot-unavailable-nearest-special-occasion",
+    "description": "Special Occasion at 20:00 is always full → nearest returned",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-25", "time": "20:00", "occasion": "Special Occasion/Anniversary" },
+        "expect": {
+          "available": false,
+          "nearestCount": 2
+        }
+      }
+    ]
+  },
+
+  {
+    "id": "overflow-large-group",
+    "description": "Large Group has many full slots → fewer alternatives or day_full edge",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-25", "time": "19:30", "occasion": "Large Group (6+)" },
+        "expect": { "available": false }
+      }
+    ]
+  },
+
+  {
+    "id": "reschedule-flow",
+    "description": "Create then reschedule a reservation",
+    "steps": [
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Standard Dining", "date": "2026-11-26", "slot_start": "12:00", "idempotency_key": "test-resc-01" },
+        "expect": { "status": "HELD" },
+        "saveAs": "createdCode"
+      },
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-27", "time": "13:00", "occasion": "Standard Dining" },
+        "expect": { "available": true }
+      },
+      {
+        "fn": "rescheduleReservation",
+        "args": { "code": "$createdCode", "new_date": "2026-11-27", "new_time": "13:00" },
+        "expect": { "status": "RESCHEDULED", "date": "2026-11-27", "slot_start": "13:00" }
+      },
+      {
+        "fn": "lookupReservation",
+        "args": "$createdCode",
+        "expect": { "status": "RESCHEDULED", "date": "2026-11-27", "slot_start": "13:00" }
+      }
+    ]
+  },
+
+  {
+    "id": "cancel-flow",
+    "description": "Create then cancel — row is kept with CANCELLED status",
+    "steps": [
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Bar/Lounge", "date": "2026-11-26", "slot_start": "21:00", "idempotency_key": "test-cancel-01" },
+        "expect": { "status": "HELD" },
+        "saveAs": "createdCode"
+      },
+      {
+        "fn": "cancelReservation",
+        "args": "$createdCode",
+        "expect": { "status": "CANCELLED" }
+      },
+      {
+        "fn": "lookupReservation",
+        "args": "$createdCode",
+        "expect": { "status": "CANCELLED" },
+        "note": "Row must still exist after cancel"
+      }
+    ]
+  },
+
+  {
+    "id": "idempotency",
+    "description": "Calling createReservation twice with same key returns same record",
+    "steps": [
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Outdoor/Patio", "date": "2026-11-29", "slot_start": "12:00", "idempotency_key": "test-idem-01" },
+        "expect": { "status": "HELD" },
+        "saveAs": "firstCode"
+      },
+      {
+        "fn": "createReservation",
+        "args": { "occasion": "Outdoor/Patio", "date": "2026-11-29", "slot_start": "12:00", "idempotency_key": "test-idem-01" },
+        "expect": { "status": "HELD" },
+        "saveAs": "secondCode",
+        "note": "Must return same record as first call"
+      },
+      {
+        "fn": "assertCodesEqual",
+        "args": { "a": "$firstCode", "b": "$secondCode" },
+        "expect": true
+      }
+    ]
+  },
+
+  {
+    "id": "code-uniqueness",
+    "description": "Generated codes match the TABLE-XXX format and no ambiguous chars",
+    "steps": [
+      {
+        "fn": "generateCode",
+        "args": {},
+        "expect": { "matchesPattern": "^TABLE-[A-Z2-9]{3}$" }
+      }
+    ]
+  },
+
+  {
+    "id": "past-date-rejection",
+    "description": "isInPast returns true for a slot in the past",
+    "steps": [
+      {
+        "fn": "isInPast",
+        "args": { "date": "2020-01-01", "time": "12:00" },
+        "expect": true
+      }
+    ]
+  },
+
+  {
+    "id": "future-date-rejection",
+    "description": "isInPast returns false for a future slot",
+    "steps": [
+      {
+        "fn": "isInPast",
+        "args": { "date": "2099-01-01", "time": "12:00" },
+        "expect": false
+      }
+    ]
+  },
+
+  {
+    "id": "booking-window",
+    "description": "isWithinBookingWindow returns false for dates beyond 30 days or in the past",
+    "steps": [
+      {
+        "fn": "isWithinBookingWindow",
+        "args": { "date": "2099-01-01" },
+        "expect": false,
+        "note": "Far-future date beyond 30-day window"
+      },
+      {
+        "fn": "isWithinBookingWindow",
+        "args": { "date": "2020-01-01" },
+        "expect": false,
+        "note": "Past date also fails"
+      }
+    ]
+  },
+
+  {
+    "id": "relative-date-tomorrow",
+    "description": "resolveRelativeDate handles 'tomorrow'",
+    "steps": [
+      {
+        "fn": "resolveRelativeDate",
+        "args": { "phrase": "tomorrow", "nowISO": "2026-11-18" },
+        "expect": "2026-11-19"
+      }
+    ]
+  },
+
+  {
+    "id": "relative-date-this-saturday",
+    "description": "resolveRelativeDate handles 'this Saturday' from a Tuesday",
+    "steps": [
+      {
+        "fn": "resolveRelativeDate",
+        "args": { "phrase": "this Saturday", "nowISO": "2026-11-17" },
+        "expect": "2026-11-21",
+        "note": "2026-11-17 is a Tuesday, so 'this Saturday' is 2026-11-21"
+      }
+    ]
+  },
+
+  {
+    "id": "relative-date-next-friday",
+    "description": "resolveRelativeDate handles 'next Friday'",
+    "steps": [
+      {
+        "fn": "resolveRelativeDate",
+        "args": { "phrase": "next Friday", "nowISO": "2026-11-18" },
+        "expect": "2026-11-27",
+        "note": "2026-11-18 is a Wednesday; 'next Friday' should be 2026-11-27 (9 days)"
+      }
+    ]
+  },
+
+  {
+    "id": "format-for-speech",
+    "description": "formatForSpeech returns spoken-word date+time",
+    "steps": [
+      {
+        "fn": "formatForSpeech",
+        "args": { "date": "2026-11-21", "time": "20:30" },
+        "expect": "Saturday, twenty-first November, eight thirty PM IST"
+      }
+    ]
+  },
+
+  {
+    "id": "format-code-for-speech",
+    "description": "formatCodeForSpeech spells out TABLE-B99",
+    "steps": [
+      {
+        "fn": "formatCodeForSpeech",
+        "args": { "code": "TABLE-B99" },
+        "expect": "T-A-B-L-E, B, nine, nine"
+      }
+    ]
+  },
+
+  {
+    "id": "pii-redaction",
+    "description": "PII redactor strips phone numbers and emails from log strings",
+    "steps": [
+      {
+        "fn": "redactPii",
+        "args": "Call me on 9876543210 or email test@example.com",
+        "expect": "Call me on [REDACTED] or email [REDACTED]"
+      },
+      {
+        "fn": "redactPii",
+        "args": "My number is +919876543210",
+        "expect": "My number is [REDACTED]"
+      }
+    ]
+  },
+
+  {
+    "id": "pii-guard-in-create",
+    "description": "createReservation throws if PII is passed in any field",
+    "steps": [
+      {
+        "fn": "createReservationExpectError",
+        "args": { "occasion": "Standard Dining", "date": "2026-11-25", "slot_start": "test@example.com", "idempotency_key": "test-pii-01" },
+        "expect": { "threw": true }
+      }
+    ]
+  },
+
+  {
+    "id": "invalid-occasion",
+    "description": "checkAvailability returns invalid_occasion for unknown occasion",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-25", "time": "19:00", "occasion": "Rooftop Dining" },
+        "expect": { "available": false, "reason": "invalid_occasion" }
+      }
+    ]
+  },
+
+  {
+    "id": "outside-hours",
+    "description": "checkAvailability returns outside_hours for unparseable time",
+    "steps": [
+      {
+        "fn": "checkAvailability",
+        "args": { "date": "2026-11-25", "time": "banana", "occasion": "Standard Dining" },
+        "expect": { "available": false, "reason": "outside_hours" }
+      }
+    ]
+  },
+
+  {
+    "id": "tool-definitions-complete",
+    "description": "All 5 tool definitions are present with required fields",
+    "steps": [
+      {
+        "fn": "assertToolsComplete",
+        "args": {},
+        "expect": { "count": 5, "names": ["check_availability","create_reservation","lookup_reservation","reschedule_reservation","cancel_reservation"] }
+      }
+    ]
+  }
+]

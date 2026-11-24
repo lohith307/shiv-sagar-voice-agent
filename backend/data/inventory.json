@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "version": "1.0",
+    "description": "Mock inventory for Shiv Sagar restaurant — Sprint 1 & 2 development data",
+    "timezone": "IST (UTC+05:30)",
+    "slotDurationMinutes": 30,
+    "bookingWindowDays": 30,
+    "holdDurationMinutes": 15,
+    "diningWindowMinutes": 90
+  },
+  "operatingHours": {
+    "openTime": "11:00",
+    "lastSlotTime": "22:30",
+    "note": "Slots run from 11:00 to 22:30 IST in 30-minute increments"
+  },
+  "slots": [
+    "11:00", "11:30",
+    "12:00", "12:30",
+    "13:00", "13:30",
+    "14:00", "14:30",
+    "15:00", "15:30",
+    "16:00", "16:30",
+    "17:00", "17:30",
+    "18:00", "18:30",
+    "19:00", "19:30",
+    "20:00", "20:30",
+    "21:00", "21:30",
+    "22:00", "22:30"
+  ],
+  "capacityPerOccasion": {
+    "Standard Dining": 10,
+    "Large Group (6+)": 3,
+    "Outdoor/Patio": 4,
+    "Special Occasion/Anniversary": 4,
+    "Bar/Lounge": 6
+  },
+  "alwaysFullSlots": {
+    "description": "These slots are marked as fully booked for testing overflow paths",
+    "slots": {
+      "Standard Dining": ["20:00", "20:30"],
+      "Special Occasion/Anniversary": ["20:00"],
+      "Large Group (6+)": ["19:00", "19:30", "20:00", "20:30"]
+    }
+  },
+  "blackoutDates": {
+    "description": "Dates on which the restaurant is closed. Format YYYY-MM-DD.",
+    "dates": []
+  },
+  "testSeedData": {
+    "description": "Pre-seeded reservations for deterministic test runs. Injected by test runner only.",
+    "reservations": [
+      {
+        "code": "TABLE-TST",
+        "occasion": "Standard Dining",
+        "date": "2026-11-25",
+        "slot_start": "19:00",
+        "status": "HELD",
+        "calendar_event_id": "mock-cal-001",
+        "sheet_row_ref": 2,
+        "created_at": "2026-11-18T10:00:00+05:30",
+        "updated_at": "2026-11-18T10:00:00+05:30"
+      }
+    ]
+  }
+}
+

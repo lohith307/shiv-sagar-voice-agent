@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiv Sagar - Reservation Confirmed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'saffron': '#E65100',
+        'charcoal': '#1F1F1F',
+        'off-white': '#FAFAFA',
+        'warm-gold': '#FFB300',
+        'success-green': '#2E7D32',
+        'white': '#FFFFFF',
+        'light-primary': '#E65100',
+        'light-on-primary': '#1B1B1B',
+        'light-surface': '#FAFAFA',
+        'light-on-surface': '#1F1F1F',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#1F1F1F',
+        'light-outline': '#E0E0E0',
+        'dark-primary': '#FF8F00',
+        'dark-on-primary': '#1F1F1F',
+        'dark-surface': '#1F1F1F',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-container': '#2D2D2D',
+        'dark-on-surface-container': '#FAFAFA',
+        'dark-outline': '#424242',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Merriweather"', 'sans-serif'],
+        'headline': ['"Merriweather"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-off-white text-charcoal font-body antialiased min-h-[884px] flex flex-col justify-between selection:bg-saffron selection:text-white" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-light-outline px-page-margin py-3.5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-2.5">
+      <a href="../homepage/HomepageLauncher.html" class="w-8 h-8 rounded-full border border-light-outline flex items-center justify-center text-charcoal hover:bg-off-white" aria-label="Back to home">
+        <span class="material-symbols-outlined text-body-md">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline font-bold text-body-md text-charcoal leading-none">Shiv Sagar Voice Agent</h1>
+        <p class="font-body text-body-sm text-success-green font-semibold leading-none mt-1 flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-success-green"></span> Booking Confirmed
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <a href="../homepage/HomepageLauncher.html" class="px-3 py-1.5 rounded-full border border-light-outline bg-off-white text-charcoal text-body-sm font-label font-semibold">
+        Done
+      </a>
+    </div>
+  </header>
+
+  <!-- Chat stream with Success Confirmation -->
+  <main class="flex-1 overflow-y-auto px-page-margin py-4 flex flex-col gap-4">
+    <!-- Voice interaction history snippet -->
+    <div class="flex flex-col items-end ml-auto max-w-[85%] gap-1">
+      <div class="bg-charcoal text-white rounded-2xl rounded-tr-sm p-3.5 shadow-xs">
+        <p class="font-body text-body-md text-white font-normal">
+          &#34;Outdoor patio for 4, celebrating an anniversary please.&#34;
+        </p>
+      </div>
+      <span class="text-body-sm text-charcoal/70 font-body pr-1">Voice recognized</span>
+    </div>
+
+    <!-- Concierge Confirmation Message -->
+    <div class="flex gap-2 max-w-[90%] items-start">
+      <div class="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center flex-shrink-0 font-headline font-bold text-body-sm shadow-xs mt-0.5">
+        SS
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="font-label text-body-sm text-charcoal font-semibold pl-1">Shiv Sagar Concierge</p>
+        <div class="bg-white border border-light-outline rounded-2xl rounded-tl-sm p-3.5 shadow-xs">
+          <p class="font-body text-body-md text-charcoal leading-relaxed">
+            Shandaar! Your outdoor patio table has been reserved. Here is your digital reservation pass:
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompt 4 Requirement: Reservation Confirmation Card Component -->
+    <!-- Sleek digital ticket with Pure White (#FFFFFF) background and Success Green (#2E7D32) accent border -->
+    <div class="pt-1">
+      <div class="bg-white rounded-2xl border-2 border-success-green shadow-md overflow-hidden relative" data-component-id="reservation-confirmation-card" data-component-type="ticket-card">
+        <!-- Top Ticket Banner -->
+        <div class="bg-success-green/10 border-b border-success-green/20 px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-success-green text-white flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md">check</span>
+            </span>
+            <div>
+              <span class="font-label text-body-sm font-bold text-success-green uppercase tracking-wider block">Confirmed Pass</span>
+              <span class="font-headline font-bold text-charcoal text-body-sm">Shiv Sagar Restaurant</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-success-green/40 text-success-green font-label text-body-sm font-bold">
+            Live Ticket
+          </span>
+        </div>
+
+        <!-- Ticket Body Content -->
+        <div class="p-5">
+          <!-- Reservation Code with Merriweather header -->
+          <div class="text-center pb-4 border-b border-dashed border-light-outline">
+            <p class="font-label text-body-sm text-charcoal/80 uppercase tracking-widest font-semibold mb-1">Reservation Code</p>
+            <h2 id="resCode" class="font-headline font-bold text-headline-lg text-saffron tracking-wider">
+              TABLE-B99
+            </h2>
+            <p class="font-body text-body-sm text-charcoal/80 mt-1">4 Guests • Outdoor Patio</p>
+          </div>
+
+          <!-- Digital Ticket Notch Effect -->
+          <div class="relative flex items-center justify-between -mx-5 my-0 h-4">
+            <div class="w-4 h-4 rounded-full bg-off-white -ml-2 border-r border-success-green/40"></div>
+            <div class="flex-1 border-b border-dashed border-light-outline/80 mx-2"></div>
+            <div class="w-4 h-4 rounded-full bg-off-white -mr-2 border-l border-success-green/40"></div>
+          </div>
+
+          <!-- Key Data Points (Date, Time with 'IST' appended, Occasion) using Inter for details -->
+          <div class="grid grid-cols-2 gap-3.5 pt-3 pb-4">
+            <div class="bg-off-white rounded-xl p-3 border border-light-outline/80">
+              <span class="font-label text-body-sm uppercase tracking-wider text-charcoal/80 block mb-0.5">Date</span>
+              <p class="font-body text-body-md font-bold text-charcoal flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-md text-saffron">calendar_today</span>
+                Nov 21, 2026
+              </p>
+            </div>
+
+            <div class="bg-off-white rounded-xl p-3 border border-light-outline/80">
+              <span class="font-label text-body-sm uppercase tracking-wider text-charcoal/80 block mb-0.5">Time</span>
+              <p class="font-body text-body-md font-bold text-charcoal flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-md text-saffron">schedule</span>
+                8:00 PM IST
+              </p>
+            </div>
+
+            <div class="col-span-2 bg-off-white rounded-xl p-3 border border-light-outline/80">
+              <span class="font-label text-body-sm uppercase tracking-wider text-charcoal/80 block mb-0.5">Occasion</span>
+              <p class="font-body text-body-md font-bold text-charcoal flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-md text-saffron">celebration</span>
+                Special Occasion / Anniversary
+              </p>
+            </div>
+          </div>
+
+          <!-- Subtle Note: 'We will hold your table for 15 minutes' -->
+          <div class="flex items-center gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 mb-5">
+            <span class="material-symbols-outlined text-amber-800 text-body-lg flex-shrink-0">info</span>
+            <p class="font-body text-body-sm text-charcoal leading-snug">
+              We will hold your table for 15 minutes past your reservation time.
+            </p>
+          </div>
+
+          <!-- Prompt 4 requirement: 'Copy Code' outline button at the bottom of the card -->
+          <button id="copyBtn" onclick="copyReservationCode()" class="w-full py-3 px-4 rounded-xl border-2 border-charcoal hover:bg-charcoal hover:text-white text-charcoal font-label text-body-md font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-saffron/40">
+            <span id="copyIcon" class="material-symbols-outlined text-body-md">content_copy</span>
+            <span id="copyText">Copy Code</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional assistant message -->
+    <div class="flex gap-2 max-w-[90%] items-start pt-1">
+      <div class="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center flex-shrink-0 font-headline font-bold text-body-sm shadow-xs mt-0.5">
+        SS
+      </div>
+      <div class="bg-white border border-light-outline rounded-2xl rounded-tl-sm p-3.5 shadow-xs">
+        <p class="font-body text-body-sm text-charcoal leading-relaxed text-pretty">
+          Simply present TABLE-B99 at our host desk on arrival. We look forward to hosting your celebration!
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Action Bar -->
+  <footer class="bg-white border-t border-light-outline px-page-margin py-3.5 flex items-center gap-3 shadow-lg">
+    <a href="../homepage/HomepageLauncher.html" class="flex-1 py-3 rounded-xl bg-saffron text-white font-label font-bold text-body-md text-center shadow-xs hover:bg-[#D84315] active:scale-95 transition-transform">
+      Return to Restaurant Home
+    </a>
+    <a href="../active-voice/ActiveVoiceChat.html" class="w-12 h-12 rounded-xl border border-light-outline bg-off-white flex items-center justify-center text-charcoal hover:text-saffron flex-shrink-0" title="Start new voice session">
+      <span class="material-symbols-outlined text-body-lg">mic</span>
+    </a>
+  </footer>
+
+  <script>
+    function copyReservationCode() {
+      const code = "TABLE-B99";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      const textElem = document.getElementById("copyText");
+      const iconElem = document.getElementById("copyIcon");
+      if (textElem && iconElem) {
+        textElem.textContent = "Code Copied!";
+        iconElem.textContent = "done";
+        setTimeout(() => {
+          textElem.textContent = "Copy Code";
+          iconElem.textContent = "content_copy";
+        }, 2200);
+      }
+    }
+  </script>
+
+
+</body></html>
