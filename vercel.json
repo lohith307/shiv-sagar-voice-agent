@@ -1,22 +1,9 @@
 {
   "version": 2,
-  "functions": {
-    "api/index.js": {
-      "includeFiles": [
-        "public/**",
-        "frontend/**",
-        "backend/data/**"
-      ]
-    }
-  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/",
-      "destination": "/index.html"
+      "destination": "/api/index.js"
     }
   ]
 }

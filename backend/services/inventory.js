@@ -27,7 +27,11 @@ let _config = null;
 
 function _loadConfig() {
   if (!_config) {
-    _config = JSON.parse(fs.readFileSync(INVENTORY_PATH, 'utf8'));
+    try {
+      _config = require('../data/inventory.json');
+    } catch {
+      _config = JSON.parse(fs.readFileSync(INVENTORY_PATH, 'utf8'));
+    }
   }
   return _config;
 }
