@@ -14,7 +14,7 @@ const http = require('http');
 const https = require('https');
 const { URL } = require('url');
 const logger = require('../utils/logger');
-const { generateWavBuffer } = require('../../tests/audioHelper');
+const { generateWavBuffer } = require('../utils/audioHelper');
 
 const SARVAM_ENDPOINT = process.env.SARVAM_TTS_ENDPOINT || 'https://api.sarvam.ai/text-to-speech';
 const SARVAM_VOICE = process.env.SARVAM_VOICE || 'meera';

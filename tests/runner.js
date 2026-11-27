@@ -107,8 +107,9 @@ function dispatch(fn, args) {
     }
 
     case 'isWithinBookingWindow': {
-      const { date } = resolved;
-      return dateUtils.isWithinBookingWindow(date);
+      const { date, nowISO } = resolved;
+      const now = nowISO ? _isoToDate(nowISO) : new Date();
+      return dateUtils.isWithinBookingWindow(date, now);
     }
 
     case 'resolveRelativeDate': {

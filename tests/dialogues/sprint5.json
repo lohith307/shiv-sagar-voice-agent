@@ -76,12 +76,12 @@
     "steps": [
       {
         "fn": "isWithinBookingWindow",
-        "args": { "date": "2026-11-25" },
+        "args": { "date": "2026-11-25", "nowISO": "2026-11-20" },
         "expect": true
       },
       {
         "fn": "isWithinBookingWindow",
-        "args": { "date": "2030-01-01" },
+        "args": { "date": "2030-01-01", "nowISO": "2026-11-20" },
         "expect": false
       }
     ]

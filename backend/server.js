@@ -78,10 +78,14 @@ app.use((req, res, next) => {
 });
 
 // ─── Static frontend serving (optional convenience) ───────────────────────────
-// If you want `node backend/server.js` to also serve the frontend:
-const frontendPath = fs.existsSync(path.resolve(__dirname, '..', 'frontend'))
-  ? path.resolve(__dirname, '..', 'frontend')
-  : path.resolve(process.cwd(), 'frontend');
+// Supports both public/ (Vercel native) and frontend/ (local dev)
+const frontendCandidates = [
+  path.resolve(__dirname, '..', 'public'),
+  path.resolve(process.cwd(), 'public'),
+  path.resolve(__dirname, '..', 'frontend'),
+  path.resolve(process.cwd(), 'frontend')
+];
+const frontendPath = frontendCandidates.find(p => fs.existsSync(p)) || path.resolve(__dirname, '..', 'frontend');
 app.use(express.static(frontendPath));
 
 // ─── API routes ───────────────────────────────────────────────────────────────

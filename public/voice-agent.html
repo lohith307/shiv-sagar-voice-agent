@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiv Sagar — Reserve a Table</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'saffron': '#E65100',
+            'charcoal': '#1F1F1F',
+            'off-white': '#FAFAFA',
+            'warm-gold': '#FFB300',
+            'success-green': '#2E7D32',
+            'light-primary': '#E65100',
+            'light-on-primary': '#1B1B1B',
+            'light-surface': '#FAFAFA',
+            'light-on-surface': '#1F1F1F',
+            'light-surface-container': '#FFFFFF',
+            'light-on-surface-container': '#1F1F1F',
+            'light-outline': '#E0E0E0',
+            'dark-primary': '#FF8F00',
+            'dark-on-primary': '#1F1F1F',
+            'dark-surface': '#1F1F1F',
+            'dark-on-surface': '#FAFAFA',
+            'dark-surface-container': '#2D2D2D',
+            'dark-on-surface-container': '#FAFAFA',
+            'dark-outline': '#424242',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Merriweather"', 'serif'],
+            'headline': ['"Merriweather"', 'serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+            'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Waveform animation — driven by JS in recording state, CSS fallback */
+    @keyframes soundwave {
+      0%, 100% { height: 6px; }
+      50% { height: 32px; }
+    }
+    .wave-bar { width: 4px; border-radius: 9999px; background-color: #E65100; transition: height 0.08s ease-out; }
+    .wave-bar.animated { animation: soundwave 0.9s ease-in-out infinite; }
+    .wave-bar:nth-child(1) { animation-delay: 0.0s; }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.25s; }
+    .wave-bar:nth-child(6) { animation-delay: 0.05s; }
+    .wave-bar:nth-child(7) { animation-delay: 0.2s; }
+
+    /* Mic ring pulse */
+    @keyframes ringPulse {
+      0% { transform: scale(1); opacity: 0.4; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .mic-ring { animation: ringPulse 1.4s ease-out infinite; }
+
+    /* Confirmation card spring in */
+    @keyframes springIn {
+      0% { transform: translateY(24px) scale(0.96); opacity: 0; }
+      70% { transform: translateY(-4px) scale(1.01); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .spring-in { animation: springIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Processing spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.8s linear infinite; }
+
+    /* No scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* State panels — only one shown at a time */
+    .state-panel { display: none; }
+    .state-panel.active { display: flex; }
+
+    /* Transcript scroll */
+    #transcript-scroll { scroll-behavior: smooth; }
+
+    /* Mic button active glow */
+    .mic-btn-recording {
+      box-shadow: 0 10px 28px -2px rgba(230, 81, 0, 0.5);
+    }
+
+    /* Ticket notch */
+    .ticket-notch {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 -20px;
+      height: 16px;
+    }
+    .notch-circle {
+      width: 16px; height: 16px;
+      border-radius: 9999px;
+      background: #FAFAFA;
+      flex-shrink: 0;
+    }
+    .notch-left { margin-left: -8px; border-right: 1px solid rgba(46,125,50,0.3); }
+    .notch-right { margin-right: -8px; border-left: 1px solid rgba(46,125,50,0.3); }
+    .notch-line { flex: 1; border-bottom: 2px dashed #E0E0E0; margin: 0 8px; }
+  </style>
+</head>
+<body class="bg-off-white text-charcoal font-body antialiased min-h-screen flex flex-col selection:bg-saffron selection:text-white">
+
+  <!-- ═══════════════════════════════════════════
+       HEADER — changes subtitle per state
+  ═══════════════════════════════════════════ -->
+  <header id="app-header" class="sticky top-0 z-40 bg-white border-b border-light-outline px-page-margin py-3.5 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="w-8 h-8 rounded-full border border-light-outline flex items-center justify-center text-charcoal hover:bg-off-white transition-colors" aria-label="Back to Shiv Sagar home">
+        <span class="material-symbols-outlined text-body-md">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline font-bold text-body-md text-charcoal leading-none">Shiv Sagar Voice Agent</h1>
+        <p id="header-subtitle" class="font-body text-body-sm text-charcoal/80 leading-none mt-1">AI-powered table reservations</p>
+      </div>
+    </div>
+    <!-- Right-side header controls (change per state) -->
+    <div id="header-controls" class="flex items-center gap-1.5">
+      <!-- Populated by JS per state -->
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       TRANSCRIPT SCROLL AREA (shared across states)
+       Hidden on idle state
+  ═══════════════════════════════════════════ -->
+  <main id="transcript-scroll" class="flex-1 overflow-y-auto px-page-margin py-4 flex flex-col gap-4" role="log" aria-live="polite" aria-label="Conversation transcript">
+    <!-- Session label -->
+    <div class="text-center my-1" id="session-label" style="display:none;">
+      <span class="inline-block px-3 py-1 rounded-full bg-charcoal/10 text-body-sm font-label text-charcoal font-semibold uppercase tracking-wider">
+        Today &bull; Live Session
+      </span>
+    </div>
+    <!-- Chat messages injected here by ui.js -->
+    <div id="chat-messages" class="flex flex-col gap-4"></div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       IDLE FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="footer-idle" class="state-panel active bg-white border-t border-light-outline px-page-margin pt-6 pb-8 shadow-lg flex-col items-center gap-4">
+    <!-- Greeting -->
+    <div class="text-center mb-2">
+      <div class="w-14 h-14 rounded-full bg-saffron/10 border border-saffron/20 flex items-center justify-center mx-auto mb-3">
+        <span class="material-symbols-outlined text-saffron" style="font-size:28px;">mic</span>
+      </div>
+      <h2 class="font-headline font-bold text-headline-sm text-charcoal mb-1">Reserve by Voice</h2>
+      <p class="font-body text-body-sm text-charcoal/70 max-w-xs mx-auto leading-relaxed">
+        Tap the mic and say when and what occasion — we'll handle the rest.
+      </p>
+    </div>
+
+    <!-- Primary mic button -->
+    <button
+      id="btn-idle-mic"
+      class="w-20 h-20 rounded-full bg-saffron text-white flex items-center justify-center shadow-xl transition-transform active:scale-95 mx-auto focus:outline-none focus:ring-4 focus:ring-saffron/30"
+      style="box-shadow: 0 10px 28px -2px rgba(230, 81, 0, 0.42);"
+      aria-label="Tap to start voice reservation"
+    >
+      <span class="material-symbols-outlined text-white" style="font-size:36px;">mic</span>
+    </button>
+    <p class="font-label text-body-sm text-charcoal/70 font-semibold text-center">Tap to speak</p>
+
+    <!-- Text fallback link -->
+    <button
+      id="btn-idle-text"
+      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-outline bg-off-white hover:bg-white text-charcoal font-label text-body-sm font-semibold transition-colors"
+      aria-label="Switch to text mode"
+    >
+      <span class="material-symbols-outlined text-body-md text-charcoal/60">keyboard</span>
+      Prefer to type instead
+    </button>
+
+    <!-- Privacy notice -->
+    <p class="font-body text-body-sm text-charcoal/60 text-center text-balance border-t border-light-outline pt-3 w-full">
+      We don't ask for your name or phone number. Audio isn't stored.
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       RECORDING FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="footer-recording" class="state-panel bg-white border-t border-light-outline px-page-margin pt-4 pb-6 shadow-lg flex-col items-center gap-3">
+    <!-- Animated waveform meter -->
+    <div id="waveform-container" class="flex items-center justify-center gap-1.5 h-10 px-4 py-1.5 rounded-full bg-charcoal">
+      <span class="wave-bar animated" id="wb1" style="height:6px;"></span>
+      <span class="wave-bar animated" id="wb2" style="height:6px;"></span>
+      <span class="wave-bar animated" id="wb3" style="height:6px;"></span>
+      <span class="wave-bar animated" id="wb4" style="height:6px;"></span>
+      <span class="wave-bar animated" id="wb5" style="height:6px;"></span>
+      <span class="wave-bar animated" id="wb6" style="height:6px;"></span>
+      <span class="wave-bar animated" id="wb7" style="height:6px;"></span>
+      <span class="font-label text-body-sm text-white font-bold ml-2">Listening…</span>
+    </div>
+
+    <!-- Mic button in recording state with pulsing ring -->
+    <div class="relative flex items-center justify-center my-1">
+      <span class="mic-ring absolute inline-flex h-20 w-20 rounded-full bg-saffron opacity-30 pointer-events-none"></span>
+      <button
+        id="btn-rec-mic"
+        class="mic-btn-recording relative w-20 h-20 rounded-full bg-saffron text-white flex items-center justify-center transition-transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-saffron/30"
+        aria-label="Recording — tap to send"
+      >
+        <span class="material-symbols-outlined text-white" style="font-size:36px;">mic</span>
+      </button>
+    </div>
+    <p class="font-label text-body-sm text-charcoal font-bold">Tap mic to send</p>
+
+    <!-- Privacy notice -->
+    <p class="font-body text-body-sm text-charcoal/60 text-center text-balance border-t border-light-outline pt-3 w-full">
+      We don't ask for your name or phone number. Audio isn't stored.
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       PROCESSING FOOTER (spinner while waiting for backend)
+  ═══════════════════════════════════════════ -->
+  <footer id="footer-processing" class="state-panel bg-white border-t border-light-outline px-page-margin pt-5 pb-7 shadow-lg flex-col items-center gap-3">
+    <div class="w-16 h-16 rounded-full border-4 border-light-outline border-t-saffron spin flex-shrink-0"></div>
+    <p class="font-label text-body-sm text-charcoal font-semibold">Processing your request…</p>
+    <p class="font-body text-body-sm text-charcoal/60 text-center text-balance border-t border-light-outline pt-3 w-full">
+      We don't ask for your name or phone number. Audio isn't stored.
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       SPEAKING FOOTER (agent is playing TTS audio)
+  ═══════════════════════════════════════════ -->
+  <footer id="footer-speaking" class="state-panel bg-white border-t border-light-outline px-page-margin pt-4 pb-6 shadow-lg flex-col items-center gap-3">
+    <!-- Speaking waveform (white bars on charcoal) -->
+    <div class="flex items-center justify-center gap-1.5 h-10 px-4 py-1.5 rounded-full bg-charcoal">
+      <span class="wave-bar animated" style="height:6px; background:#FAFAFA;"></span>
+      <span class="wave-bar animated" style="height:6px; background:#FAFAFA;"></span>
+      <span class="wave-bar animated" style="height:6px; background:#FAFAFA;"></span>
+      <span class="wave-bar animated" style="height:6px; background:#FAFAFA;"></span>
+      <span class="wave-bar animated" style="height:6px; background:#FAFAFA;"></span>
+      <span class="wave-bar animated" style="height:6px; background:#FAFAFA;"></span>
+      <span class="wave-bar animated" style="height:6px; background:#FAFAFA;"></span>
+      <span class="font-label text-body-sm text-white font-bold ml-2">Concierge speaking…</span>
+    </div>
+    <button
+      id="btn-stop-audio"
+      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-light-outline bg-off-white hover:bg-white text-charcoal font-label text-body-sm font-semibold transition-colors"
+      aria-label="Stop audio and start speaking"
+    >
+      <span class="material-symbols-outlined text-body-md text-saffron">stop_circle</span>
+      Stop &amp; Speak
+    </button>
+    <p class="font-body text-body-sm text-charcoal/60 text-center text-balance border-t border-light-outline pt-3 w-full">
+      We don't ask for your name or phone number. Audio isn't stored.
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       TEXT FALLBACK FOOTER (chips + text input)
+  ═══════════════════════════════════════════ -->
+  <footer id="footer-text" class="state-panel bg-white border-t border-light-outline px-page-margin pt-3 pb-5 shadow-lg flex-col gap-3">
+    <!-- Quick reply label -->
+    <div class="flex items-center justify-between">
+      <span class="font-label text-body-sm uppercase tracking-wider text-charcoal font-bold">Suggested Options</span>
+      <span class="font-body text-body-sm text-charcoal/60">Swipe for more →</span>
+    </div>
+
+    <!-- Horizontally scrollable occasion chips -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-page-margin px-page-margin" role="list" aria-label="Dining occasion quick replies">
+      <button class="chip-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-sm hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0" data-value="Standard Dining" role="listitem">
+        <span class="material-symbols-outlined text-body-md">restaurant</span>
+        <span>Standard Dining</span>
+      </button>
+      <button class="chip-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-sm hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0" data-value="Large Group (6+)" role="listitem">
+        <span class="material-symbols-outlined text-body-md">groups</span>
+        <span>Large Group (6+)</span>
+      </button>
+      <button class="chip-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-sm hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0" data-value="Outdoor/Patio" role="listitem">
+        <span class="material-symbols-outlined text-body-md">deck</span>
+        <span>Outdoor/Patio</span>
+      </button>
+      <button class="chip-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-sm hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0" data-value="Special Occasion/Anniversary" role="listitem">
+        <span class="material-symbols-outlined text-body-md">celebration</span>
+        <span>Special Occasion/Anniversary</span>
+      </button>
+      <button class="chip-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-warm-gold text-charcoal font-label text-body-sm font-bold whitespace-nowrap shadow-sm hover:bg-[#FFA000] active:scale-95 transition-all flex-shrink-0" data-value="Bar/Lounge" role="listitem">
+        <span class="material-symbols-outlined text-body-md">local_bar</span>
+        <span>Bar/Lounge</span>
+      </button>
+    </div>
+
+    <!-- Text input row -->
+    <form id="text-input-form" class="flex items-center gap-2">
+      <div class="relative flex-1">
+        <input
+          id="text-input"
+          type="text"
+          placeholder="Type occasion, time, or questions…"
+          class="w-full pl-3.5 pr-10 py-3 rounded-xl border border-light-outline bg-off-white text-charcoal text-body-md placeholder:text-charcoal/50 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron transition-all"
+          aria-label="Type your reservation request"
+        >
+        <button
+          type="button"
+          id="btn-text-to-voice"
+          class="absolute right-2.5 top-1/2 -translate-y-1/2 text-charcoal/60 hover:text-saffron p-1 transition-colors"
+          aria-label="Switch to voice mode"
+          title="Switch to voice mode"
+        >
+          <span class="material-symbols-outlined text-body-lg">mic</span>
+        </button>
+      </div>
+      <button
+        type="submit"
+        class="w-12 h-12 rounded-xl bg-saffron text-white flex items-center justify-center flex-shrink-0 hover:bg-[#D84315] active:scale-95 transition-transform shadow-sm"
+        aria-label="Send message"
+      >
+        <span class="material-symbols-outlined text-headline-sm">send</span>
+      </button>
+    </form>
+
+    <!-- Privacy notice -->
+    <p class="font-body text-body-sm text-charcoal/60 text-center text-balance border-t border-light-outline pt-2 w-full">
+      We don't ask for your name or phone number. Audio isn't stored.
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       CONFIRMATION FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="footer-confirmation" class="state-panel bg-white border-t border-light-outline px-page-margin py-3.5 shadow-lg flex-row items-center gap-3">
+    <a
+      href="index.html"
+      class="flex-1 py-3 rounded-xl bg-saffron text-white font-label font-bold text-body-md text-center shadow-sm hover:bg-[#D84315] active:scale-95 transition-transform"
+    >
+      Return to Restaurant Home
+    </a>
+    <button
+      id="btn-new-booking"
+      class="w-12 h-12 rounded-xl border border-light-outline bg-off-white flex items-center justify-center text-charcoal hover:text-saffron flex-shrink-0 transition-colors"
+      aria-label="Start a new voice booking"
+      title="New reservation"
+    >
+      <span class="material-symbols-outlined text-body-lg">mic</span>
+    </button>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       MIC PERMISSION DENIED BANNER (hidden by default)
+  ═══════════════════════════════════════════ -->
+  <div id="mic-denied-banner" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-charcoal text-white px-page-margin py-4 flex items-start gap-3">
+    <span class="material-symbols-outlined text-saffron flex-shrink-0 mt-0.5">mic_off</span>
+    <div>
+      <p class="font-label text-body-sm font-bold mb-0.5">Microphone access denied</p>
+      <p class="font-body text-body-sm text-white/80">Enable mic in browser settings to use voice, or use text mode below.</p>
+    </div>
+    <button id="btn-dismiss-banner" class="ml-auto text-white/60 hover:text-white" aria-label="Dismiss">
+      <span class="material-symbols-outlined text-body-lg">close</span>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════ -->
+  <script src="js/analytics.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    // Boot the app
+    window.addEventListener('DOMContentLoaded', () => {
+      VoiceAgentUI.init();
+    });
+  </script>
+</body>
+</html>
+
