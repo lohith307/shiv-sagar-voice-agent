@@ -42,22 +42,17 @@ A voice-first table reservation assistant embedded as a floating chat widget on 
 ├── PRD_Voice_Reservation_Agent.md          # Source of truth for product requirements
 ├── ImplementationPlan.md                   # THIS FILE — updated after every sprint
 ├── STARTING_PROMPTS.md                     # Initial prompts for each Claude Code session
+├── vercel.json                             # Vercel serverless deployment config
+├── .vercelignore                           # Excludes tests and secrets from lambda
 ├── stitch_markdown_frontend_ui_design/     # Reference UI designs (READ ONLY)
-│   ├── shiv_sagar_design_system.md
-│   ├── shiv_sagar_homepage_launcher/code.html
-│   ├── voice_agent_active_recording/code.html
-│   ├── voice_agent_fallback_quick_replies/code.html
-│   └── voice_agent_reservation_confirmation/code.html
-├── frontend/
+├── public/                                 # Vercel Edge CDN static assets (0ms cold start)
 │   ├── index.html                          # Homepage with floating FAB
 │   ├── voice-agent.html                    # Voice agent screen (all states)
-│   ├── css/
-│   │   └── tailwind-config.js              # Shared Tailwind config extracted
-│   └── js/
-│       ├── audio.js                        # Mic capture, MediaRecorder, playback
-│       ├── ui.js                           # UI state machine (idle/recording/processing/speaking)
-│       ├── api.js                          # Calls to backend /api/session and /api/turn
-│       └── analytics.js                   # Client-side analytics event emitter
+│   ├── css/tailwind-config.js              # Shared brand design system
+│   └── js/                                 # Audio, UI state machine, API, analytics
+├── frontend/                               # Source static assets (mirrored to public/)
+├── api/
+│   └── index.js                            # Vercel Serverless Function entrypoint (Express app)
 ├── backend/
 │   ├── server.js                           # Express entry point
 │   ├── routes/
@@ -67,7 +62,7 @@ A voice-first table reservation assistant embedded as a floating chat widget on 
 │   │   ├── gemini.js                       # Gemini API wrapper (audio → LLM → text)
 │   │   ├── tts.js                          # Sarvam TTS wrapper (text → audio buffer)
 │   │   ├── inventory.js                    # Mock inventory + nearest-slot algorithm
-│   │   ├── reservationStore.js             # CRUD on reservations.json
+│   │   ├── reservationStore.js             # CRUD on reservations.json (/tmp fallback)
 │   │   ├── calendar.js                     # Google Calendar MCP client wrapper
 │   │   └── sheets.js                       # Google Sheets MCP client wrapper
 │   ├── tools/
@@ -81,12 +76,21 @@ A voice-first table reservation assistant embedded as a floating chat widget on 
 │   │   ├── inventory.json                  # Mock slot config (hours, capacity, blackouts)
 │   │   └── reservations.json               # Reservation store (created at runtime)
 │   └── utils/
+│       ├── audioHelper.js                  # Production audio buffer utility
 │       ├── codeGenerator.js                # Generates unique TABLE-XXX codes
 │       ├── dateUtils.js                    # IST date helpers, relative date resolver
 │       └── logger.js                       # Structured logger with PII redaction
 ├── tests/
 │   ├── dialogues/                          # Scripted dialogue test cases (JSON)
-│   └── runner.js                           # Automated dialogue test runner
+│   ├── runner.js                           # Automated dialogue test runner
+│   ├── testSprint2.js                      # Sprint 2 tests
+│   ├── testSprint3.js                      # Sprint 3 tests
+│   ├── testSprint4.js                      # Sprint 4 tests
+│   ├── testSprint5.js                      # Sprint 5 tests
+│   └── testSprint6.js                      # Sprint 6 tests
+├── docs/
+│   ├── runbook.md                          # Hostess operations & production runbook
+│   └── mcp-setup.md                        # Google Calendar & Sheets MCP setup guide
 └── .env.example                            # Template for all required env vars
 ```
 
@@ -754,18 +758,31 @@ A voice-first table reservation assistant embedded as a floating chat widget on 
 
 ---
 
-### Vercel Serverless Deployment Readiness — Status: COMPLETE
-**Date completed:** 2026-11-21
-**Session summary:** Configured repository for serverless deployment on Vercel. Added serverless entrypoint `api/index.js`, `vercel.json` with route rewrites and `frontend/**` asset inclusion, `.vercelignore` to protect secrets, and `/tmp` storage fallback in `reservationStore.js` with repository seeding. All 86 automated tests pass.
+### Vercel Serverless Deployment & Live Production Launch — Status: COMPLETE
+**Date completed:** 2026-11-27
+**Session summary:** Deployed the Shiv Sagar Voice Reservation Agent to Vercel production and GitHub. Resolved serverless runtime module resolution, Edge CDN static file serving, and frontend silence watchdog edge cases. Verified all 86 automated test cases passing.
 
-- [x] `api/index.js` — Serverless function entrypoint exporting Express `app`.
-- [x] `vercel.json` — Rewrites mapping all traffic to `api/index.js` with static bundle inclusion.
-- [x] `backend/services/reservationStore.js` — Serverless `/tmp` storage path detection (`process.env.VERCEL`) and graceful write-failure fallback.
-- [x] `.vercelignore` — Excludes `.env`, `.mcp.json`, and credentials from deployment uploads.
-- [x] `docs/runbook.md` — Added Section 3 detailing Vercel deployment procedures (CLI and Git).
+**Production Deployment Details:**
+- **Live Production App**: `https://shiv-sagar-voice-agent-tau.vercel.app/`
+- **Voice Concierge Screen**: `https://shiv-sagar-voice-agent-tau.vercel.app/voice-agent.html`
+- **Health Endpoint**: `https://shiv-sagar-voice-agent-tau.vercel.app/api/health` (HTTP 200 OK)
+- **GitHub Repository**: `https://github.com/lohith307/shiv-sagar-voice-agent` (Branch: `main`)
+
+**Key Fixes & Hardening Completed:**
+- [x] `backend/utils/audioHelper.js` — Extracted WAV buffer generator out of `tests/` into `backend/utils/` so `.vercelignore` exclusion does not cause runtime `500 FUNCTION_INVOCATION_FAILED` (`MODULE_NOT_FOUND`) on Vercel.
+- [x] `public/` directory — Created root `public/` directory with `index.html`, `voice-agent.html`, `js/`, and `css/` to leverage Vercel's native Edge CDN serving with 0ms cold-start latency.
+- [x] `vercel.json` — Cleaned up routing configuration (`/api/(.*)` -> `/api/index.js`), removed invalid static lambda includeFiles, and configured `maxDuration: 60` for audio and MCP execution.
+- [x] `frontend/js/ui.js` & `public/js/ui.js` — Resolved 18s silence watchdog issue where `MediaRecorder.stop()` flushed an empty audio blob after session close, triggering false *"Sorry, I ran into a connection problem"* errors. Implemented `_silenceTimedOut` guard and minimum blob size check (<200 bytes).
+- [x] `tests/runner.js` & `tests/dialogues/sprint5.json` — Fixed `ec-14-booking-window` test regression by parametrizing `isWithinBookingWindow` with `nowISO` rather than hardcoding static future dates.
+- [x] `docs/mcp-setup.md` — Sanitized Google OAuth sample JSON placeholders to adhere to GitHub Push Protection secret scanning rules.
+- [x] `docs/runbook.md` & `README.md` — Updated operational documentation with live URLs, Edge CDN architecture, silence watchdog escalation, and incident recovery guides.
+
+**Final Test Verification:**
+- 86 passed, 0 failed across all 5 test suites (`npm test`).
+- Zero Diner PII policy strictly maintained across all code, tests, and documentation.
 
 ---
 
-*Last updated by: Sprint 6 & Vercel Prep — Antigravity (session 2026-11-21)*
+*Last updated by: Production Launch & Vercel Edge Hardening — Antigravity (session 2026-11-27)*
 
 

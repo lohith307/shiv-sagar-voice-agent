@@ -80,9 +80,15 @@ The MCP servers require the following OAuth scopes:
 
 ## 4. Environment Variables
 
-Configure the following variables in your `.env` file:
+Configure the following variables in your `.env` file (local development) or in your Vercel Project Environment Variables (production):
 
 ```env
+# Gemini API Key (STT + Reasoning + Function Calling)
+GEMINI_API_KEY=your_gemini_api_key_here
+
+# Sarvam AI API Key (Indian English Voice Synthesis)
+SARVAM_API_KEY=your_sarvam_api_key_here
+
 # Google Workspace & MCP Integration
 GOOGLE_APPLICATION_CREDENTIALS=./secrets/service-account.json
 GOOGLE_CALENDAR_ID=your_calendar_id@group.calendar.google.com
@@ -91,7 +97,8 @@ GOOGLE_SHEET_TAB_NAME=Daily Reservation Log
 CALENDAR_HOLD_DURATION_MINUTES=90
 ```
 
-When these environment variables are unset or set to placeholder values, the backend runs in **graceful offline simulation mode**, ensuring all CI and local test suites pass without network credentials.
+> [!NOTE]
+> When these environment variables are unset or set to placeholder values, the backend runs in **graceful offline simulation mode**, ensuring all CI and local test suites pass without network credentials. In production on Vercel, service account credentials can also be provided as a stringified JSON via `GOOGLE_SERVICE_ACCOUNT_JSON`.
 
 ---
 
