@@ -28,6 +28,7 @@ const VoiceAgentUI = (() => {
   let _silenceTimer1 = null;
   let _silenceTimer2 = null;
   let _silenceTimer3 = null;
+  let _silenceTimedOut = false;
 
   // Sprint 6: Performance & Duration Tracking
   let _sessionStartTime = null;
@@ -318,6 +319,14 @@ const VoiceAgentUI = (() => {
   // ─── Audio processing ───────────────────────────────────────────────────────
 
   function _onRecordingComplete(audioBlob) {
+    if (_silenceTimedOut) {
+      _silenceTimedOut = false;
+      return;
+    }
+    if (!audioBlob || audioBlob.size < 200) {
+      _transitionTo('idle');
+      return;
+    }
     _processAudio(audioBlob);
   }
 
@@ -721,6 +730,7 @@ const VoiceAgentUI = (() => {
     // End session after 18s
     _silenceTimer3 = setTimeout(() => {
       if (_state === 'recording') {
+        _silenceTimedOut = true;
         _appendAgentBubble("Session ended. Tap the mic to start again.");
         AudioManager.stopRecording();
         Analytics.track(Analytics.events.SESSION_ENDED);
